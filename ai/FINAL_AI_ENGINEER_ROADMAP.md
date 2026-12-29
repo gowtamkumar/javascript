@@ -9,7 +9,7 @@
 একজন JS/TS ডেভেলপার হিসেবে আপনাকে PhD-লেভেলের ম্যাথ বা মডেল ট্রেইনিং শিখতে হবে না। আপনার কাজ হলো **বিদ্যমান শক্তিশালী LLM-গুলোর সাথে ডেটা, টুলস, সিকিউরিটি ও সফটওয়্যার আর্কিটেকচার যুক্ত করে বাস্তব প্রোডাক্ট বানানো।**
 
 ```text
-User / Frontend (Next.js + Vercel AI SDK Streaming UI)
+User / Frontend (Next.js / React + SSE / WebSocket Streaming UI)
        │
        ▼
 AI Gateway & Guardrails (Auth, RBAC, Prompt Injection Defense, Rate Limit, Redis Cache)
@@ -18,14 +18,14 @@ AI Gateway & Guardrails (Auth, RBAC, Prompt Injection Defense, Rate Limit, Redis
        │
        ├──► Agent Layer (LangGraph.js: Planning → Tool Calling → Memory → Human Approval)
        │
-       ├──► Protocol & Tools (MCP Server, ERP DBs, External APIs, n8n Workflows)
+       ├──► Protocol & Tools (MCP Server, ERP DBs, External APIs)
        │
        └──► Observability & Evals (Langfuse Tracing, Cost Tracking, Automated LLM-as-a-Judge)
 ```
 
 ### আপনার ক্যারিয়ার ও টেক স্ট্যাক
 - **ক্যারিয়ার ট্র্যাক:** `AI Application Engineer` → `AI Agent Engineer` → `AI Systems / SaaS Architect`
-- **JS/TS দিয়ে ১০০% সম্ভব:** OpenAI/Gemini SDK, Vercel AI SDK, LangChain.js, LangGraph.js, MCP SDK, `pgvector`, Transformers.js—সবই JS/TS-এ প্রোডাকশন-রেডি। *(Python শুধু তখনই লাগবে যদি মডেল Train/Fine-tune করেন বা Python ব্যাকএন্ড টিমে কাজ করেন।)*
+- **JS/TS দিয়ে ১০০% সম্ভব:** OpenAI/Gemini SDK, LangChain.js, LangGraph.js, MCP SDK, `pgvector`, Transformers.js—সবই JS/TS-এ প্রোডাকশন-রেডি। *(Python শুধু তখনই লাগবে যদি মডেল Train/Fine-tune করেন বা Python ব্যাকএন্ড টিমে কাজ করেন।)*
 - **আপনার মূল সুবিধা (Competitive Advantage):** আপনি ইতোমধ্যে Multi-tenant SaaS, ERP workflows, Compliance ও Complex business logic বোঝেন। সাধারণ টিউটোরিয়াল-সর্বস্ব ডেভেলপারদের চেয়ে এটাই আপনাকে অনেক এগিয়ে রাখবে।
 - **শুরুতে যা এড়িয়ে চলবেন:** Advanced math, Scratch থেকে মডেল বানানো, Deep research papers, Custom LLM training।
 
@@ -57,8 +57,8 @@ AI Gateway & Guardrails (Auth, RBAC, Prompt Injection Defense, Rate Limit, Redis
 - **সপ্তাহ ২ — Official SDKs & Structured Data:**
   - *শিখবেন:* `openai` ও `@google/generative-ai` দিয়ে Text, Streaming, Chat session, Multimodal (Image/Text)। `zod` দিয়ে ১০০% ভ্যালিড JSON এক্সট্রাকশন।
   - *প্র্যাকটিস:* `ai/generative-ai/02-official-sdks/` (`01` থেকে `05` সব ফাইল)
-- **সপ্তাহ ৩ — Vercel AI SDK (Modern JS Standard):**
-  - *শিখবেন:* `ai` প্যাকেজের `generateText`, `streamText`, `generateObject`, এবং Next.js-এ `useChat` hook।
+- **সপ্তাহ ৩ — Streaming APIs (SSE / WebSockets) & Async Pipelines:**
+  - *শিখবেন:* Node.js/NestJS/Fastify-তে Server-Sent Events (SSE) ও WebSocket দিয়ে রিয়েল-টাইম AI টোকেন স্ট্রিমিং এবং ফ্রন্টএন্ডে `fetch` ReadableStream হ্যান্ডলিং।
 - **সপ্তাহ ৪ — Local LLMs (Ollama):**
   - *শিখবেন:* Docker দিয়ে Ollama + Open WebUI চালানো (`qwen2.5-coder`, `deepseek-coder`, `llama3`, `gemma`), VRAM ও Quantization-এর বেসিক।
   - *প্র্যাকটিস:* `ai/ollama-ai/` (`docker-compose.yml`, `README.md`)
@@ -102,9 +102,9 @@ AI Gateway & Guardrails (Auth, RBAC, Prompt Injection Defense, Rate Limit, Redis
   - *শিখবেন:* `@langchain/langgraph` দিয়ে `State`, `Nodes`, `Edges`, `Conditional Routing`, এবং Postgres **Checkpointing** (মাঝপথে থেমে পরে রিজিউম করা)।
 - **সপ্তাহ ৩ — Multi-Agent & Human-in-the-Loop (HITL):**
   - *শিখবেন:* Supervisor-Worker আর্কিটেকচার এবং সেন্সিটিভ অ্যাকশনের আগে (ইমেইল/পেমেন্ট/DB আপডেট) মানুষের অ্যাপ্রুভাল নেওয়া। *(বিকল্প হিসেবে `Mastra` বা `CrewAI` ধারণা রাখা)*
-- **সপ্তাহ ৪ — MCP (Model Context Protocol) & `n8n`:**
-  - *শিখবেন:* `@modelcontextprotocol/sdk` দিয়ে TypeScript MCP Server তৈরি (Tools + Resources) এবং `n8n` দিয়ে ওয়ার্কফ্লো অটোমেশন।
-  - *প্র্যাকটিস:* `ai/mcp/weather/src/index.ts` এবং `ai/n8n/`
+- **সপ্তাহ ৪ — MCP (Model Context Protocol):**
+  - *শিখবেন:* `@modelcontextprotocol/sdk` দিয়ে TypeScript MCP Server (Tools + Resources + Prompts) তৈরি করে যেকোনো AI Agent বা Client-এর সাথে কানেক্ট করা।
+  - *প্র্যাকটিস:* `ai/mcp/weather/src/index.ts`
 
 #### 🛠️ Month 3 অ্যাপ্লিকেশন এক্সাম্পল
 1. **Autonomous Research Agent (LangGraph.js):** টপিক দিলে ওয়েব সার্চ করবে → ড্রাফট লিখবে → Critic নোড ভুল ধরলে নিজেই সংশোধন করে ফাইনাল রিপোর্ট দেবে।
@@ -152,7 +152,7 @@ AI Gateway & Guardrails (Auth, RBAC, Prompt Injection Defense, Rate Limit, Redis
 **লক্ষ্য:** সব স্কিল একসাথে করে ২টি পূর্ণাঙ্গ, লাইভ ডিপ্লয় করা এন্টারপ্রাইজ-গ্রেড প্রজেক্ট তৈরি করা।
 
 #### 🚀 Capstone 1: **AI ERP Assistant / AssureOps Copilot** *(সবচেয়ে হাই-ভ্যালু)*
-- **স্ট্যাক:** Next.js + TypeScript + NestJS/Fastify + PostgreSQL (`pgvector`) + Redis + Vercel AI SDK + LangGraph.js + Langfuse + Docker।
+- **স্ট্যাক:** Next.js + TypeScript + NestJS/Fastify + PostgreSQL (`pgvector`) + Redis + Official SDKs + LangGraph.js + Langfuse + Docker।
 - **ফিচার:**
   - Multi-tenant RAG (`org_id` + RBAC)
   - Natural language commands: *"Create incident report"*, *"Generate compliance audit"*, *"Summarize participant notes"*, *"Find missing compliance evidence"*
@@ -169,21 +169,21 @@ AI Gateway & Guardrails (Auth, RBAC, Prompt Injection Defense, Rate Limit, Redis
 যদি বাস্তব প্রোডাক্টে AI বসাতে চান, তবে এই অর্ডারে ইমপ্লিমেন্ট করুন:
 
 1. **🔴 TOP PRIORITY:** Function Calling, RAG (`pgvector`), Multi-tenant Isolation, AI Permissions (RBAC), AI Workflows, AI Audit Logs।
-2. **🟡 SECOND PRIORITY:** Multi-Agent Systems (LangGraph), Semantic Search, OCR, AI Copilot UI (Vercel AI SDK)।
+2. **🟡 SECOND PRIORITY:** Multi-Agent Systems (LangGraph), Semantic Search, OCR, AI Copilot UI (SSE/WebSocket Streaming)।
 3. **🟢 THIRD PRIORITY:** Fine-tuning, Custom Models, Advanced vLLM / GPU Infrastructure।
 
 ---
 
 ## 📚 ৫. নির্ভরযোগ্য ফ্রি রিসোর্স
 
-- **Docs:** [OpenAI Docs](https://platform.openai.com/docs) | [Anthropic Docs](https://docs.anthropic.com) | [Vercel AI SDK](https://sdk.vercel.ai/docs) | [LangChain JS](https://js.langchain.com/docs/introduction/) | [LangGraph JS](https://langchain-ai.github.io/langgraphjs/) | [MCP Docs](https://modelcontextprotocol.io) | [Cloudflare MCP](https://developers.cloudflare.com/labs/mcp/) | [Ollama](https://ollama.com) | [pgvector](https://github.com/pgvector/pgvector) | [Langfuse](https://langfuse.com)
+- **Docs:** [OpenAI Docs](https://platform.openai.com/docs) | [Anthropic Docs](https://docs.anthropic.com) | [LangChain JS](https://js.langchain.com/docs/introduction/) | [LangGraph JS](https://langchain-ai.github.io/langgraphjs/) | [MCP Docs](https://modelcontextprotocol.io) | [Cloudflare MCP](https://developers.cloudflare.com/labs/mcp/) | [Ollama](https://ollama.com) | [pgvector](https://github.com/pgvector/pgvector) | [Langfuse](https://langfuse.com)
 - **YouTube:** Fireship, CodeWithAntonio, NetworkChuck, freeCodeCamp
 
 ---
 
 ## ✅ ৬. ফাইনাল জব-রেডি চেকলিস্ট
 
-- [ ] Official SDK, Vercel AI SDK ও Zod দিয়ে Streaming এবং Structured JSON অ্যাপ বানাতে পারি।
+- [ ] Official SDK (OpenAI/Gemini), Zod ও SSE/WebSocket দিয়ে Streaming এবং Structured JSON অ্যাপ বানাতে পারি।
 - [ ] `pgvector` দিয়ে Multi-tenant, Hybrid Search ও Re-ranking সহ Production RAG বানাতে পারি।
 - [ ] LangGraph.js দিয়ে Stateful, Tool-calling এবং Human-in-the-loop Multi-Agent সিস্টেম বানাতে পারি।
 - [ ] TypeScript-এ Custom MCP Server তৈরি করে এজেন্টের সাথে কানেক্ট করতে পারি।
