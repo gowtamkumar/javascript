@@ -14,7 +14,7 @@ User / Frontend (Next.js / React + SSE / WebSocket Streaming UI)
        ▼
 AI Gateway & Guardrails (Auth, RBAC, Prompt Injection Defense, Rate Limit, Redis Cache)
        │
-       ├──► RAG Layer (Chunking → Embeddings → pgvector / Qdrant → Hybrid Search + Rerank)
+       ├──► RAG Layer (Chunking → Embeddings → PostgreSQL pgvector → Hybrid Search + Rerank)
        │
        ├──► Agent Layer (LangGraph.js: Planning → Tool Calling → Memory → Human Approval)
        │
@@ -78,7 +78,7 @@ AI Gateway & Guardrails (Auth, RBAC, Prompt Injection Defense, Rate Limit, Redis
   - *প্র্যাকটিস:* `ai/generative-ai/03-embeddings-vector-db/` (`01` থেকে `03`)
 - **সপ্তাহ ২ — Document Ingestion & Chunking:**
   - *শিখবেন:* `pdf-parse` / `cheerio` দিয়ে PDF/HTML লোডিং। Recursive Character Splitter, Token-based chunking, Chunk overlap (যেমন 500–1000 tokens + 15% overlap)।
-- **সপ্তাহ ৩ — Vector Databases (`pgvector` & Qdrant):**
+- **সপ্তাহ ৩ — Vector Database (`PostgreSQL + pgvector`):**
   - *শিখবেন:* PostgreSQL + `pgvector` (HNSW index), Metadata filtering (`org_id`, `category`, `date`), এবং **Multi-tenant vector isolation**।
   - *প্র্যাকটিস:* `ai/generative-ai/03-embeddings-vector-db/` (`04-pgvector-schema.sql`, `05-pgvector-node.js`)
 - **সপ্তাহ ৪ — Vanilla RAG → LangChain.js → Advanced RAG:**
