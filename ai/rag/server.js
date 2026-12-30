@@ -3,7 +3,7 @@ import rl from "readline/promises";
 import getLLmResponse from "./llm.js";
 import { getVectorStore } from "./pg-vector.js";
 
-async function main() {
+export async function main() {
   // user input
   const readline = rl.createInterface({
     input: stdin,
@@ -46,4 +46,4 @@ async function main() {
   }
 }
 
-main().catch(console.error);
+// main().catch(console.error);
