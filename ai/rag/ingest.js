@@ -21,16 +21,49 @@ async function ingest() {
     (doc) => doc.pageContent && doc.pageContent.trim().length > 0,
   );
 
-  //  const docs = await splitter.createDocuments(
-  //   [text],
-  //   [{ source: "data.txt" }], // metadata
-  // );
-  // ৩. pgvector-এ সেভ করা
+  // ৪. pgvector-এ সেভ করা (rate-limit এড়াতে ছোট batch-এ এবং একে একে সেভ করা)
   const vectorStore = await getVectorStore();
-  await vectorStore.addDocuments(nonEmptyChunks);
+
+  // Embedding কাজ করছে কিনা আগে যাচাই করা
+  const testVec = await vectorStore.embeddings.embedQuery("test");
+  if (!testVec || testVec.length === 0) {
+    throw new Error(
+      "Embedding model returned an empty vector. Check GEMINI_API_KEY and embedding model name in pg-vector.js.",
+    );
+  }
+
+  async function embedBatchWithRetry(batch, maxRetries = 5) {
+    const texts = batch.map((doc) => doc.pageContent);
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      const vectors = await vectorStore.embeddings.embedDocuments(texts);
+      const hasEmpty = vectors.some((v) => !v || v.length === 0);
+      if (!hasEmpty) return vectors;
+
+      const waitMs = attempt * 15000; // 15s, 30s, 45s...
+      console.log(
+        `Rate limit hit. Waiting ${waitMs / 1000}s (retry ${attempt}/${maxRetries})...`,
+      );
+      await new Promise((resolve) => setTimeout(resolve, waitMs));
+    }
+    throw new Error("Failed to embed batch after retries.");
+  }
+
+  const batchSize = 20;
+  for (let i = 0; i < nonEmptyChunks.length; i += batchSize) {
+    const batch = nonEmptyChunks.slice(i, i + batchSize);
+    const vectors = await embedBatchWithRetry(batch);
+    await vectorStore.addVectors(vectors, batch);
+    console.log(
+      `Saved ${Math.min(i + batchSize, nonEmptyChunks.length)} / ${nonEmptyChunks.length} chunks`,
+    );
+    // API rate-limit এড়াতে ছোট বিরতি
+    if (i + batchSize < nonEmptyChunks.length) {
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+    }
+  }
 
   console.log(`${nonEmptyChunks.length}টি chunk সফলভাবে pgvector-এ সেভ হয়েছে!`);
-  // ৪. ডাটাবেস কানেকশন বন্ধ করা যাতে স্ক্রিপ্ট শেষ হয়
+  // ৫. ডাটাবেস কানেকশন বন্ধ করা যাতে স্ক্রিপ্ট শেষ হয়
   await vectorStore.end();
 }
 
