@@ -1,0 +1,19 @@
+Gowtam AI Studio - Internal Knowledge Base
+
+1. Company Overview
+Gowtam AI Studio was founded in 2026 in Dhaka by Gowtam Kumar. Our mission is to help developers build production-ready AI applications using Node.js, LangChain, and PostgreSQL with pgvector. Our office is open Sunday to Thursday from 10:00 AM to 6:00 PM (BST).
+
+2. Products and Pricing
+- Starter Plan: $19 per month. Includes up to 10,000 vector embeddings, 1,000 daily RAG queries, and community Discord support.
+- Pro Plan: $49 per month. Includes up to 100,000 vector embeddings, 25,000 daily RAG queries, hybrid search, and email support with a 4-hour response SLA.
+- Enterprise Plan: Custom pricing. Includes dedicated pgvector clusters, SOC2 compliance, and 24/7 phone support.
+
+3. Technical Architecture & Rate Limits
+Our RAG pipeline uses Google's gemini-embedding-001 model for generating vector embeddings and Gemini Flash-Lite for fast streaming responses.
+API rate limits: Starter users are limited to 30 requests per minute, while Pro users get 300 requests per minute. Exceeding the limit returns HTTP status code 429.
+
+4. Refund and Cancellation Policy
+Customers can cancel their subscription anytime from the billing dashboard. We offer a full 14-day money-back guarantee on all new Starter and Pro plans—no questions asked. For refund requests, email billing@gowtam-ai.example.com with your invoice ID.
+
+5. Contact & Support
+For technical help, reach out to support@gowtam-ai.example.com or join our developer portal at https://portal.gowtam-ai.example.com.
