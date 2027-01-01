@@ -18,6 +18,7 @@ const tavilySearchTool = new TavilySearch({
   maxResults: 5,
   topic: "general",
 });
+
 // custom tool
 const calculationTools = tool(
   ({ a, b }) => {

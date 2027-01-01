@@ -1,7 +1,7 @@
 {
-  "name": "llm-intregration",
+  "name": "langraph",
   "version": "1.0.0",
-  "description": "this ai intregration",
+  "description": "this ai langraph",
   "license": "ISC",
   "author": "gowtamkumar",
   "type": "module",
